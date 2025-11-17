@@ -1,0 +1,21 @@
+// 请求结构体
+message LoginReq{
+    int32 uid = 1;
+    string token= 2;
+}
+
+// 回应结构体
+message LoginRsp {
+    int32 error = 1;
+    int32 uid = 2;
+    string token = 3;
+}
+
+// 获取聊天服务器请求结构体
+service StatusService {
+    // 我们期望发送一个Req得到Rsp
+    rpc GetChatServer (GetChatServerReq) returns (GetChatServerRsp) {}
+    rpc Login(LoginReq) returns(LoginRsp);
+}
+
+// FIXME: even not get pb.h, please run it later.

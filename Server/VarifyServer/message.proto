@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package message;
+
+// 发送Req 要求 返回Rsp
+service VarifyService {
+  rpc GetVarifyCode (GetVarifyReq) returns (GetVarifyRsp) {}
+}
+
+// 请求消息
+message GetVarifyReq {
+  string email = 1;
+}
+
+// 响应消息
+message GetVarifyRsp {
+  int32 error = 1;
+  string email = 2;
+  string code = 3;
+}
